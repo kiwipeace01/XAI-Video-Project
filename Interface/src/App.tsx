@@ -10,6 +10,7 @@ import { ReviewSubmitPage } from './pages/ReviewSubmitPage';
 import { PostVideoResponse, StudyResponses, StudyRoute, TaskResponse } from './types/study';
 import { buildCompletionCode } from './utils/completionCode';
 import { getSubmitUrl, PREVIEW_ASSIGNMENT_ID, readMturkParams } from './utils/mturk';
+import { saveResponse } from './utils/saveResponse';
 import { clearStoredState, readStoredState, writeStoredState } from './utils/storage';
 
 const defaultResponses: StudyResponses = {
@@ -151,9 +152,11 @@ export function App({ navigateTo, route }: AppProps) {
     URL.revokeObjectURL(url);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const submittedPayload = { ...payload, finishedAt: new Date().toISOString() };
+
+    await saveResponse(submittedPayload).catch(console.error);
 
     if (!submitUrl) {
       downloadData(submittedPayload);
