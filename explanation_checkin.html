@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explanation Check-In</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --text: #111827;
+      --muted: #6b7280;
+      --line: #d1d5db;
+      --accent: #b91c1c;
+      --accent-soft: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef2f7 0%, #f8fafc 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      padding: 16px 24px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      color: #374151;
+      font-size: 14px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 32px auto 48px;
+      padding: 0 20px;
+    }
+
+    .page {
+      background: var(--card);
+      border: 1px solid #d8dee8;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero {
+      padding: 32px;
+      background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .body {
+      padding: 24px;
+      background: var(--surface);
+    }
+
+    .intro {
+      margin: 0 0 18px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      color: #374151;
+      font-size: 15px;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+    .question-card {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      background: var(--card);
+    }
+
+    .question-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .question-note {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 122px;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .option:hover {
+      border-color: #9ca3af;
+      transform: translateY(-1px);
+    }
+
+    .option input {
+      width: 18px;
+      height: 18px;
+      margin: 0 auto;
+      accent-color: var(--accent);
+    }
+
+    .option strong {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .option span {
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .option:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      .hero,
+      .body {
+        padding: 20px;
+      }
+
+      fieldset {
+        padding: 18px;
+      }
+
+      .options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .option {
+        min-height: auto;
+        text-align: left;
+      }
+
+      .option input {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Questionnaire Preview</div>
+
+  <div class="wrap">
+    <div class="page">
+      <div class="hero">
+        <h1>Explanation Check-In</h1>
+        <p class="subtitle">Use this short form after an explanation is shown. It focuses only on how the explanation affected your view of the prediction.</p>
+      </div>
+
+      <div class="body">
+        <p class="intro">This form has exactly four items. Each item uses visible 1–5 text anchors. For the detail item, <strong>3</strong> means <strong>the right amount of detail</strong>.</p>
+
+        <form>
+          <div class="question-card">
+            <p class="question-title">How much does the explanation justify the prediction?</p>
+            <p class="question-note">1 = not at all, 5 = completely</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="exp_q1" value="1" required /><strong>1</strong><span>Not at all</span></label>
+              <label class="option"><input type="radio" name="exp_q1" value="2" /><strong>2</strong><span>A little</span></label>
+              <label class="option"><input type="radio" name="exp_q1" value="3" /><strong>3</strong><span>Moderately</span></label>
+              <label class="option"><input type="radio" name="exp_q1" value="4" /><strong>4</strong><span>Quite a bit</span></label>
+              <label class="option"><input type="radio" name="exp_q1" value="5" /><strong>5</strong><span>Completely</span></label>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <p class="question-title">How much do you trust the prediction with the explanation?</p>
+            <p class="question-note">1 = do not trust it at all, 5 = trust it completely</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="exp_q2" value="1" required /><strong>1</strong><span>Do not trust it at all</span></label>
+              <label class="option"><input type="radio" name="exp_q2" value="2" /><strong>2</strong><span>Trust it a little</span></label>
+              <label class="option"><input type="radio" name="exp_q2" value="3" /><strong>3</strong><span>Trust it somewhat</span></label>
+              <label class="option"><input type="radio" name="exp_q2" value="4" /><strong>4</strong><span>Trust it quite a bit</span></label>
+              <label class="option"><input type="radio" name="exp_q2" value="5" /><strong>5</strong><span>Trust it completely</span></label>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <p class="question-title">How would you rate the level of detail in the explanation?</p>
+            <p class="question-note">This scale is centered on 3.</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="exp_q3" value="1" required /><strong>1</strong><span>Much too little detail</span></label>
+              <label class="option"><input type="radio" name="exp_q3" value="2" /><strong>2</strong><span>Slightly too little detail</span></label>
+              <label class="option"><input type="radio" name="exp_q3" value="3" /><strong>3</strong><span>The right amount of detail</span></label>
+              <label class="option"><input type="radio" name="exp_q3" value="4" /><strong>4</strong><span>Slightly too much detail</span></label>
+              <label class="option"><input type="radio" name="exp_q3" value="5" /><strong>5</strong><span>Much too much detail</span></label>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <p class="question-title">The explanation added value beyond the prediction alone.</p>
+            <p class="question-note">1 = strongly disagree, 5 = strongly agree</p>
+            <div class="options">
+              <label class="option"><input type="radio" name="exp_q4" value="1" required /><strong>1</strong><span>Strongly disagree</span></label>
+              <label class="option"><input type="radio" name="exp_q4" value="2" /><strong>2</strong><span>Disagree</span></label>
+              <label class="option"><input type="radio" name="exp_q4" value="3" /><strong>3</strong><span>Neither agree nor disagree</span></label>
+              <label class="option"><input type="radio" name="exp_q4" value="4" /><strong>4</strong><span>Agree</span></label>
+              <label class="option"><input type="radio" name="exp_q4" value="5" /><strong>5</strong><span>Strongly agree</span></label>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
