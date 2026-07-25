@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.conda/
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp/lock files
+~$*

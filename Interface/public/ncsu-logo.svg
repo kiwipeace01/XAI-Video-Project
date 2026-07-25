@@ -1,0 +1,7 @@
+<svg width="300" height="72" viewBox="0 0 300 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">North Carolina State University</title>
+  <rect x="1" y="1" width="70" height="70" rx="8" fill="#CC0000" />
+  <path d="M18 52V20H26L42 42V20H50V52H42L26 30V52H18Z" fill="#FFFFFF" />
+  <text x="86" y="30" fill="#0F2F50" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">NC STATE</text>
+  <text x="86" y="52" fill="#355879" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600">North Carolina State University</text>
+</svg>
